@@ -1,0 +1,535 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Porsche Ride Reservation</title>
+
+    <style>
+        :root {
+            --black: #070707;
+            --deep-black: #111111;
+            --dark-gray: #1a1a1a;
+            --white: #ffffff;
+            --red: #d5001c;
+            --red-dark: #9f0015;
+            --gray-text: rgba(255, 255, 255, 0.68);
+            --line: rgba(255, 255, 255, 0.14);
+            --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Arial, sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.65;
+            word-break: keep-all;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            width: 100%;
+            height: 76px;
+            padding: 0 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.86), rgba(0,0,0,0.1));
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-left,
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+        }
+
+        .nav-left a,
+        .nav-right a {
+            display: flex;
+            align-items: center;
+            height: 24px;
+            line-height: 1;
+            opacity: 0.84;
+            transition: 0.25s ease;
+        }
+
+        .nav-left a:hover,
+        .nav-right a:hover {
+            opacity: 1;
+            color: var(--red);
+        }
+
+        .lang-zh {
+            position: relative;
+            top: -1px;
+        }
+
+        .logo {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 17px;
+            font-weight: 900;
+            letter-spacing: 3px;
+        }
+
+        .page-hero {
+            position: relative;
+            min-height: 100vh;
+            padding: 130px 8vw 80px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.72) 46%, rgba(0,0,0,0.44) 100%),
+                linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.96)),
+                url("{% static 'ride/images/detail-hero.jpg' %}") center 58%/cover no-repeat;
+        }
+
+        .page-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 70% 22%, rgba(213, 0, 28, 0.26), transparent 34%),
+                radial-gradient(circle at 20% 78%, rgba(255,255,255,0.06), transparent 30%);
+            pointer-events: none;
+        }
+
+        .page-grid {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 860px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .form-card {
+            width: 100%;
+            padding: 42px;
+            border-radius: 34px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(16px);
+        }
+
+        .form-card h2 {
+            margin-bottom: 10px;
+            font-size: 32px;
+            letter-spacing: -1px;
+        }
+
+        .form-card > p {
+            margin-bottom: 30px;
+            color: var(--gray-text);
+            font-size: 15px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            color: rgba(255,255,255,0.88);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            min-height: 54px;
+            padding: 15px 16px;
+            border: 1px solid rgba(255,255,255,0.16);
+            border-radius: 16px;
+            outline: none;
+            background: rgba(0,0,0,0.32);
+            color: var(--white);
+            font: inherit;
+            transition: 0.25s ease;
+            color-scheme: dark;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: rgba(213,0,28,0.8);
+            box-shadow: 0 0 0 4px rgba(213,0,28,0.14);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.36);
+        }
+
+        .form-group ul,
+        .form-group .errorlist {
+            margin-top: 4px;
+            list-style: none;
+            color: #ff7b8a;
+            font-size: 13px;
+        }
+
+        .privacy-box {
+            grid-column: 1 / -1;
+            max-height: 260px;
+            overflow-y: auto;
+            padding: 24px;
+            border-radius: 22px;
+            background: rgba(0,0,0,0.34);
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .privacy-box h3 {
+            margin-bottom: 12px;
+            font-size: 20px;
+            letter-spacing: -0.4px;
+        }
+
+        .privacy-box p,
+        .privacy-box li {
+            color: rgba(255,255,255,0.68);
+            font-size: 14px;
+        }
+
+        .privacy-box ul {
+            margin: 6px 0 16px 18px;
+        }
+
+        .agree-row {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 18px 20px;
+            border-radius: 18px;
+            background: rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.82);
+            font-size: 14px;
+        }
+
+        .agree-row input {
+            width: 18px;
+            height: 18px;
+            margin-top: 3px;
+            accent-color: var(--red);
+            flex: 0 0 auto;
+        }
+
+        .form-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 8px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 54px;
+            padding: 0 30px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-weight: 900;
+            font-size: 15px;
+            transition: 0.25s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--red);
+            color: var(--white);
+            box-shadow: 0 16px 42px rgba(213,0,28,0.38);
+        }
+
+        .btn-primary:hover {
+            background: var(--red-dark);
+        }
+
+        .btn-outline {
+            border: 1px solid rgba(255,255,255,0.38);
+            color: var(--white);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.72);
+        }
+
+        .form-eyebrow {
+            margin-bottom: 12px !important;
+            color: var(--red) !important;
+            font-size: 12px !important;
+            font-weight: 900 !important;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 1040px) {
+            .page-grid {
+                grid-template-columns: 1fr;
+                gap: 44px;
+            }
+
+            .page-hero {
+                padding: 122px 24px 70px;
+            }
+
+            .form-card {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .navbar {
+                height: auto;
+                padding: 18px 22px;
+            }
+
+            .nav-left,
+            .nav-right {
+                display: none;
+            }
+
+            .logo {
+                position: static;
+                transform: none;
+                font-size: 16px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="nav-left">
+            <a href="{% url 'ride:home_en' %}">HOME</a>
+            <a href="{% url 'ride:detail_en' %}">EXPERIENCE</a>
+            <a href="{% url 'ride:reservation_en' %}">RESERVATION</a>
+        </div>
+
+        <div class="logo">PORSCHE RIDE</div>
+
+        <div class="nav-right">
+            <a href="{% url 'ride:reservation' %}">KOREAN</a>
+            <a href="{% url 'ride:reservation_zh' %}" class="lang-zh">中文</a>
+        </div>
+    </header>
+
+    <main class="page-hero">
+        <div class="page-grid">
+            <section class="form-card">
+                <p class="form-eyebrow">Reservation</p>
+                <h2>Book Your Porsche Ride</h2>
+                <p>
+                    Enter your contact information, preferred schedule, and pickup location.
+                    After payment is completed, a confirmation message will be sent to the phone number you entered.
+                </p>
+
+                <form method="post" class="form-grid">
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label for="{{ form.name.id_for_label }}">Name</label>
+                        {{ form.name }}
+                        {{ form.name.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.phone.id_for_label }}">Phone Number</label>
+                        {{ form.phone }}
+                        {{ form.phone.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.ride_date.id_for_label }}">Preferred Date</label>
+                        {{ form.ride_date }}
+                        {{ form.ride_date.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.ride_time.id_for_label }}">Preferred Time</label>
+                        {{ form.ride_time }}
+                        {{ form.ride_time.errors }}
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="{{ form.location.id_for_label }}">Pickup Location</label>
+                        {{ form.location }}
+                        {{ form.location.errors }}
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="{{ form.message.id_for_label }}">Requests or Notes</label>
+                        {{ form.message }}
+                        {{ form.message.errors }}
+                    </div>
+
+                    <div class="privacy-box">
+                        <h3>Privacy Collection and Use Agreement</h3>
+
+                        <p>
+                            By submitting this reservation, I agree to the collection and use of my personal information
+                            for the Porsche Ride reservation service.
+                        </p>
+
+                        <p><strong>1. Information collected</strong></p>
+                        <ul>
+                            <li>Name</li>
+                            <li>Mobile phone number</li>
+                            <li>Preferred reservation date and time</li>
+                            <li>Pickup location</li>
+                            <li>Requests or notes</li>
+                        </ul>
+
+                        <p><strong>2. Purpose of collection and use</strong></p>
+                        <ul>
+                            <li>Identifying the reservation holder</li>
+                            <li>Processing reservation requests and payment confirmation</li>
+                            <li>Providing program and ride information</li>
+                            <li>Confirming pickup location and schedule</li>
+                            <li>Managing customer inquiries and reservations</li>
+                        </ul>
+
+                        <p><strong>3. Retention and use period</strong></p>
+                        <ul>
+                            <li>Personal information will be retained for 3 years from the date of submission and then deleted.</li>
+                            <li>If retention is required by applicable law, the information may be stored for the legally required period.</li>
+                            <li>If consent is withdrawn, the information will be deleted without delay.</li>
+                        </ul>
+
+                        <p><strong>4. Outsourcing of personal information processing</strong></p>
+                        <ul>
+                            <li>Processor: PORSCHE RIDE</li>
+                            <li>Purpose: reservation data storage, server management, program operation, customer guidance, and support</li>
+                        </ul>
+
+                        <p><strong>5. Right to refuse consent</strong></p>
+                        <ul>
+                            <li>You have the right to refuse consent to the collection and use of personal information.</li>
+                            <li>However, if you do not consent, your Porsche Ride reservation cannot be completed.</li>
+                        </ul>
+                    </div>
+
+                    <label class="agree-row">
+                        <input type="checkbox" name="privacy_agree" required>
+                        <span>I agree to the collection and use of personal information described above.</span>
+                    </label>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Submit Reservation</button>
+                        <a href="{% url 'ride:detail_en' %}" class="btn btn-outline">Back to Experience</a>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        const phoneInput =
+            document.getElementById('phone') ||
+            document.querySelector('input[name="phone"]');
+
+        if (phoneInput) {
+            phoneInput.addEventListener('input', function (event) {
+                let value = event.target.value;
+
+                value = value.replace(/[^0-9]/g, '');
+                value = value.slice(0, 11);
+
+                if (value.length <= 3) {
+                    event.target.value = value;
+                } else if (value.length <= 7) {
+                    event.target.value = value.slice(0, 3) + '-' + value.slice(3);
+                } else {
+                    event.target.value =
+                        value.slice(0, 3) + '-' +
+                        value.slice(3, 7) + '-' +
+                        value.slice(7);
+                }
+            });
+        }
+
+        const dateInput = document.getElementById('ride_date');
+        const timeInput = document.getElementById('ride_time');
+
+        if (dateInput) {
+            dateInput.addEventListener('click', function () {
+                if (dateInput.showPicker) {
+                    dateInput.showPicker();
+                }
+            });
+        }
+
+        if (timeInput) {
+            timeInput.addEventListener('click', function () {
+                if (timeInput.showPicker) {
+                    timeInput.showPicker();
+                }
+            });
+        }
+    </script>
+</body>
+</html>

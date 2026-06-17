@@ -1,0 +1,169 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Porsche Ride Korea</title>
+
+    <link rel="stylesheet" href="{% static 'ride/css/home.css' %}">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="nav-left">
+            <a href="{% url 'ride:home_en' %}">HOME</a>
+            <a href="{% url 'ride:detail_en' %}">EXPERIENCE</a>
+            <a href="{% url 'ride:reservation_en' %}">RESERVATION</a>
+        </div>
+
+        <div class="logo">
+            PORSCHE RIDE
+        </div>
+
+        <div class="nav-right">
+            <a href="{% url 'ride:home' %}">KOREAN</a>
+            <a href="{% url 'ride:home_zh' %}" class="lang-zh">中文</a>
+        </div>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="{% static 'ride/media/hero.mp4' %}" type="video/mp4">
+        </video>
+
+        <div class="hero-fallback"></div>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <p class="hero-subtitle">PREMIUM DRIVING EXPERIENCE IN KOREA</p>
+
+            <h1>
+                A Night in Jeonju,<br>
+                <span class="red-text">One Ride</span><br>
+                You’ll Never Forget
+            </h1>
+
+            <p class="hero-description">
+                Don’t just visit Korea. Turn your night in Jeonju into a memory worth keeping.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{% url 'ride:detail_en' %}" class="btn btn-primary">Learn More</a>
+                <a href="{% url 'ride:reservation_en' %}" class="btn btn-outline">Book Now</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Intro Section -->
+    <section class="intro-section">
+        <h2>Make one night feel like the highlight of your trip</h2>
+
+        <p class="intro-text">
+            The best travel memories are not always about where you went.
+            Sometimes, they come from the mood of a city, the lights outside the window,
+            and the feeling of being in a car you do not experience every day.
+            Porsche Ride turns an ordinary night in Korea into a cinematic moment.
+        </p>
+
+        <div class="intro-grid">
+            <div class="intro-image-box">
+                <div class="image-placeholder image-1"></div>
+                <h3>A Premium Ride Through the City</h3>
+                <p>
+                    Enjoy Jeonju’s night streets, Gaeksa, Hanok Village, and local routes from a new perspective.
+                </p>
+            </div>
+
+            <div class="intro-image-box">
+                <div class="image-placeholder image-2"></div>
+                <h3>A Moment Worth Capturing</h3>
+                <p>
+                    Create photos, videos, and memories that feel different from an ordinary sightseeing course.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Program Section -->
+    <section class="program-section">
+        <h2>Choose Your Ride</h2>
+        <p class="section-subtitle">
+            Select the experience that fits the mood of your trip.
+        </p>
+
+        <div class="program-grid">
+
+            <div class="program-card">
+                <div class="program-image program-1"></div>
+                <div class="program-content">
+                    <h3>City Ride</h3>
+                    <p>
+                        A casual premium ride through the city, perfect for feeling the atmosphere of Jeonju at night.
+                    </p>
+                </div>
+            </div>
+
+            <div class="program-card">
+                <div class="program-image program-2"></div>
+                <div class="program-content">
+                    <h3>Photo Drive</h3>
+                    <p>
+                        Designed for travelers who want to capture stylish photos and videos during their Korea trip.
+                    </p>
+                </div>
+            </div>
+
+            <div class="program-card">
+                <div class="program-image program-3"></div>
+                <div class="program-content">
+                    <h3>Premium Tour</h3>
+                    <p>
+                        A more memorable ride experience for special days, special people, and unforgettable scenes.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Story Section -->
+    <section class="story-section">
+        <div class="story-inner">
+            <h2>Not just transportation,<br>but a scene from your trip</h2>
+
+            <p>
+                A normal ride simply takes you from one place to another.
+                <br>But a Porsche ride through an unfamiliar city can become the moment you remember most.
+            </p>
+
+            <p>
+                Porsche Ride is made for travelers who want something more than sightseeing —
+                a premium, sensory experience that becomes part of their Korea story.
+            </p>
+
+            <a href="{% url 'ride:detail_en' %}" class="btn btn-dark">Explore the Experience</a>
+        </div>
+    </section>
+
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <h2>This may become the moment you miss after the trip.</h2>
+        <p>
+            Make your time in Korea more than a visit. Make it a memory.
+        </p>
+
+        <a href="{% url 'ride:reservation_en' %}" class="btn btn-primary">Book Now</a>
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,587 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>포르쉐 동승 예약 신청</title>
+
+    <style>
+        :root {
+            --black: #070707;
+            --deep-black: #111111;
+            --dark-gray: #1a1a1a;
+            --white: #ffffff;
+            --red: #d5001c;
+            --red-dark: #9f0015;
+            --gray-text: rgba(255, 255, 255, 0.68);
+            --line: rgba(255, 255, 255, 0.14);
+            --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.65;
+            word-break: keep-all;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            width: 100%;
+            height: 76px;
+            padding: 0 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.86), rgba(0,0,0,0.1));
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-left,
+        .nav-right {
+            display: flex;
+            gap: 24px;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+        }
+
+        .nav-left a,
+        .nav-right a {
+            opacity: 0.84;
+            transition: 0.25s ease;
+        }
+
+        .nav-left a:hover,
+        .nav-right a:hover {
+            opacity: 1;
+            color: var(--red);
+        }
+
+        .logo {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 17px;
+            font-weight: 900;
+            letter-spacing: 3px;
+        }
+
+        .page-hero {
+            position: relative;
+            min-height: 100vh;
+            padding: 130px 8vw 80px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.72) 46%, rgba(0,0,0,0.44) 100%),
+                linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.96)),
+                url("{% static 'ride/images/detail-hero.jpg' %}") center 58%/cover no-repeat;
+        }
+
+        .page-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 70% 22%, rgba(213, 0, 28, 0.26), transparent 34%),
+                radial-gradient(circle at 20% 78%, rgba(255,255,255,0.06), transparent 30%);
+            pointer-events: none;
+        }
+
+        .page-grid {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 860px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 22px;
+            color: rgba(255,255,255,0.92);
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 42px;
+            height: 2px;
+            background: var(--red);
+        }
+
+        .hero-copy h1 {
+            margin-bottom: 24px;
+            font-size: clamp(44px, 6.5vw, 86px);
+            line-height: 1.02;
+            letter-spacing: -3px;
+        }
+
+        .red-text {
+            color: var(--red);
+        }
+
+        .hero-copy p {
+            max-width: 560px;
+            color: rgba(255,255,255,0.76);
+            font-size: 18px;
+        }
+
+        .mini-guide {
+            display: grid;
+            gap: 14px;
+            margin-top: 38px;
+            max-width: 520px;
+        }
+
+        .mini-guide-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: rgba(255,255,255,0.76);
+            font-size: 15px;
+        }
+
+        .mini-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--red);
+            box-shadow: 0 0 20px rgba(213,0,28,0.7);
+        }
+
+        .form-card {
+            width: 100%;
+            padding: 42px;
+            border-radius: 34px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(16px);
+        }
+
+        .form-card h2 {
+            margin-bottom: 10px;
+            font-size: 32px;
+            letter-spacing: -1px;
+        }
+
+        .form-card > p {
+            margin-bottom: 30px;
+            color: var(--gray-text);
+            font-size: 15px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            color: rgba(255,255,255,0.88);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            min-height: 54px;
+            padding: 15px 16px;
+            border: 1px solid rgba(255,255,255,0.16);
+            border-radius: 16px;
+            outline: none;
+            background: rgba(0,0,0,0.32);
+            color: var(--white);
+            font: inherit;
+            transition: 0.25s ease;
+            color-scheme: dark;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: rgba(213,0,28,0.8);
+            box-shadow: 0 0 0 4px rgba(213,0,28,0.14);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.36);
+        }
+
+        .form-group ul,
+        .form-group .errorlist {
+            margin-top: 4px;
+            list-style: none;
+            color: #ff7b8a;
+            font-size: 13px;
+        }
+
+        .privacy-box {
+            grid-column: 1 / -1;
+            max-height: 260px;
+            overflow-y: auto;
+            padding: 24px;
+            border-radius: 22px;
+            background: rgba(0,0,0,0.34);
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .privacy-box h3 {
+            margin-bottom: 12px;
+            font-size: 20px;
+            letter-spacing: -0.4px;
+        }
+
+        .privacy-box p,
+        .privacy-box li {
+            color: rgba(255,255,255,0.68);
+            font-size: 14px;
+        }
+
+        .privacy-box ul {
+            margin: 6px 0 16px 18px;
+        }
+
+        .agree-row {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 18px 20px;
+            border-radius: 18px;
+            background: rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.82);
+            font-size: 14px;
+        }
+
+        .agree-row input {
+            width: 18px;
+            height: 18px;
+            margin-top: 3px;
+            accent-color: var(--red);
+            flex: 0 0 auto;
+        }
+
+        .form-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 8px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 54px;
+            padding: 0 30px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-weight: 900;
+            font-size: 15px;
+            transition: 0.25s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--red);
+            color: var(--white);
+            box-shadow: 0 16px 42px rgba(213,0,28,0.38);
+        }
+
+        .btn-primary:hover {
+            background: var(--red-dark);
+        }
+
+        .btn-outline {
+            border: 1px solid rgba(255,255,255,0.38);
+            color: var(--white);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.72);
+        }
+        .form-eyebrow {
+            margin-bottom: 12px !important;
+            color: var(--red) !important;
+            font-size: 12px !important;
+            font-weight: 900 !important;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 1040px) {
+            .page-grid {
+                grid-template-columns: 1fr;
+                gap: 44px;
+            }
+
+            .page-hero {
+                padding: 122px 24px 70px;
+            }
+
+            .form-card {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .navbar {
+                height: auto;
+                padding: 18px 22px;
+            }
+
+            .nav-left,
+            .nav-right {
+                display: none;
+            }
+
+            .logo {
+                position: static;
+                transform: none;
+                font-size: 16px;
+            }
+
+            .hero-copy h1 {
+                letter-spacing: -1.8px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="nav-left">
+            <a href="{% url 'ride:home' %}">HOME</a>
+            <a href="{% url 'ride:detail' %}">EXPERIENCE</a>
+            <a href="{% url 'ride:reservation' %}">RESERVATION</a>
+        </div>
+
+        <div class="logo">PORSCHE RIDE</div>
+
+        <div class="nav-right">
+            <a href="{% url 'ride:reservation_en' %}">ENGLISH</a>
+            <a href="{% url 'ride:reservation_zh' %}" class="lang-zh">中文</a>
+        </div>
+    </header>
+
+    <main class="page-hero">
+        <div class="page-grid">
+
+
+            <section class="form-card">
+                <p class="form-eyebrow">Reservation</p>
+                <h2>포르쉐 동승 예약 신청</h2>
+                <p>
+                    이름, 연락처, 희망 일정과 탑승 장소를 입력하면 예약 신청이 접수됩니다.
+                    결제 후 입력하신 전화번호로 안내 문자가 발송됩니다.
+                </p>
+                <form method="post" class="form-grid">
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label for="{{ form.name.id_for_label }}">이름</label>
+                        {{ form.name }}
+                        {{ form.name.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.phone.id_for_label }}">전화번호</label>
+                        {{ form.phone }}
+                        {{ form.phone.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.ride_date.id_for_label }}">희망 날짜</label>
+                        {{ form.ride_date }}
+                        {{ form.ride_date.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.ride_time.id_for_label }}">희망 시간</label>
+                        {{ form.ride_time }}
+                        {{ form.ride_time.errors }}
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="{{ form.location.id_for_label }}">탑승 장소</label>
+                        {{ form.location }}
+                        {{ form.location.errors }}
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="{{ form.message.id_for_label }}">요청사항</label>
+                        {{ form.message }}
+                        {{ form.message.errors }}
+                    </div>
+
+                    <div class="privacy-box">
+                        <h3>개인정보 수집 및 이용 동의</h3>
+
+                        <p>
+                            본인은 개인정보 수집 및 이용 안내에 동의하며,
+                            포르쉐 동승 프로그램 예약을 신청합니다.
+                        </p>
+
+                        <p><strong>1. 수집하는 개인정보 항목</strong></p>
+                        <ul>
+                            <li>이름</li>
+                            <li>휴대폰 번호</li>
+                            <li>희망 예약 날짜 및 시간</li>
+                            <li>탑승 장소</li>
+                            <li>요청사항</li>
+                        </ul>
+
+                        <p><strong>2. 개인정보 수집 및 이용 목적</strong></p>
+                        <ul>
+                            <li>예약자 본인 확인</li>
+                            <li>예약 신청 및 결제 확인</li>
+                            <li>프로그램 진행 안내</li>
+                            <li>탑승 장소 및 일정 안내</li>
+                            <li>고객 문의 및 예약 관리</li>
+                        </ul>
+
+                        <p><strong>3. 개인정보 보유 및 이용 기간</strong></p>
+                        <ul>
+                            <li>개인정보는 제공일로부터 3년간 보관 후 파기합니다.</li>
+                            <li>단, 관계 법령에 따라 보관이 필요한 경우 해당 기간 동안 보관될 수 있습니다.</li>
+                            <li>고객이 동의를 철회하는 경우 지체 없이 파기합니다.</li>
+                        </ul>
+
+                        <p><strong>4. 개인정보 처리 위탁</strong></p>
+                        <ul>
+                            <li>위탁받는 자: PORSCHE RIDE</li>
+                            <li>위탁 업무 내용: 예약 정보 저장, 서버 관리, 프로그램 제공, 고객 안내 및 상담</li>
+                        </ul>
+
+                        <p><strong>5. 동의 거부권 안내</strong></p>
+                        <ul>
+                            <li>개인정보 수집 및 이용에 대한 동의를 거부할 권리가 있습니다.</li>
+                            <li>다만, 동의하지 않을 경우 포르쉐 동승 프로그램 예약 신청이 제한될 수 있습니다.</li>
+                        </ul>
+                    </div>
+
+                    <label class="agree-row">
+                        <input type="checkbox" name="privacy_agree" required>
+                        <span>위 개인정보 수집 및 이용 안내에 동의합니다.</span>
+                    </label>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">예약 신청하기</button>
+                        <a href="{% url 'ride:detail' %}" class="btn btn-outline">서비스 상세로 돌아가기</a>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        const phoneInput =
+            document.getElementById('phone') ||
+            document.querySelector('input[name="phone"]');
+
+        if (phoneInput) {
+            phoneInput.addEventListener('input', function (event) {
+                let value = event.target.value;
+
+                value = value.replace(/[^0-9]/g, '');
+                value = value.slice(0, 11);
+
+                if (value.length <= 3) {
+                    event.target.value = value;
+                } else if (value.length <= 7) {
+                    event.target.value = value.slice(0, 3) + '-' + value.slice(3);
+                } else {
+                    event.target.value =
+                        value.slice(0, 3) + '-' +
+                        value.slice(3, 7) + '-' +
+                        value.slice(7);
+                }
+            });
+        }
+        const dateInput = document.getElementById('ride_date');
+        const timeInput = document.getElementById('ride_time');
+
+        if (dateInput) {
+            dateInput.addEventListener('click', function () {
+                if (dateInput.showPicker) {
+                    dateInput.showPicker();
+                }
+            });
+        }
+
+        if (timeInput) {
+            timeInput.addEventListener('click', function () {
+                if (timeInput.showPicker) {
+                    timeInput.showPicker();
+                }
+            });
+        }
+    </script>
+</body>
+</html>

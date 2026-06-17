@@ -1,0 +1,169 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>韩国保时捷同行预约服务</title>
+
+    <link rel="stylesheet" href="{% static 'ride/css/home.css' %}">
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <header class="navbar">
+        <div class="nav-left">
+            <a href="{% url 'ride:home_zh' %}">首页</a>
+            <a href="{% url 'ride:detail_zh' %}">体验介绍</a>
+            <a href="{% url 'ride:reservation_zh' %}">立即预约</a>
+        </div>
+
+        <div class="logo">
+            PORSCHE RIDE
+        </div>
+
+        <div class="nav-right">
+            <a href="{% url 'ride:home' %}">한국어</a>
+            <a href="{% url 'ride:home_en' %}">ENGLISH</a>
+        </div>
+    </header>
+
+
+    <!-- 首屏 Hero -->
+    <section class="hero">
+
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="{% static 'ride/media/hero.mp4' %}" type="video/mp4">
+        </video>
+
+        <div class="hero-fallback"></div>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <p class="hero-subtitle">PREMIUM DRIVING EXPERIENCE IN KOREA</p>
+
+            <h1>
+                全州的夜晚，<br>
+                <span class="red-text">只此一次</span><br>
+                难忘的保时捷之旅
+            </h1>
+
+            <p class="hero-description">
+                不只是到此一游，而是和 Porsche Ride 一起留下真正难忘的韩国回忆。
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{% url 'ride:detail_zh' %}" class="btn btn-primary">了解更多</a>
+                <a href="{% url 'ride:reservation_zh' %}" class="btn btn-outline">立即预约</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 介绍区 -->
+    <section class="intro-section">
+        <h2>让一个夜晚，成为旅行中最清晰的记忆</h2>
+
+        <p class="intro-text">
+            旅行中真正让人记住的，不一定只是某个地点。
+            也可能是城市夜晚的氛围、车窗外流动的灯光，
+            以及平时难以体验到的高级跑车带来的独特感受。
+            Porsche Ride 希望把你在韩国的一个普通夜晚，变成像电影一样的瞬间。
+        </p>
+
+        <div class="intro-grid">
+            <div class="intro-image-box">
+                <div class="image-placeholder image-1"></div>
+                <h3>穿过城市的高级驾驶体验</h3>
+                <p>
+                    从全州客舍、韩屋村到夜间街道，用不同的视角感受这座城市的氛围。
+                </p>
+            </div>
+
+            <div class="intro-image-box">
+                <div class="image-placeholder image-2"></div>
+                <h3>值得记录的旅行瞬间</h3>
+                <p>
+                    为你的韩国旅行留下更有氛围感的照片、视频和回忆。
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 项目介绍 -->
+    <section class="program-section">
+        <h2>选择你的体验</h2>
+        <p class="section-subtitle">
+            根据你的旅行风格，选择最适合的路线。
+        </p>
+
+        <div class="program-grid">
+
+            <div class="program-card">
+                <div class="program-image program-1"></div>
+                <div class="program-content">
+                    <h3>City Ride</h3>
+                    <p>
+                        在城市道路中乘坐保时捷，轻松感受全州夜晚与街区的氛围。
+                    </p>
+                </div>
+            </div>
+
+            <div class="program-card">
+                <div class="program-image program-2"></div>
+                <div class="program-content">
+                    <h3>Photo Drive</h3>
+                    <p>
+                        适合想在韩国旅行中留下特别照片和视频的游客。
+                    </p>
+                </div>
+            </div>
+
+            <div class="program-card">
+                <div class="program-image program-3"></div>
+                <div class="program-content">
+                    <h3>Premium Tour</h3>
+                    <p>
+                        为特别的日子、特别的人，以及值得纪念的瞬间准备的高级体验。
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- 故事区 -->
+    <section class="story-section">
+        <div class="story-inner">
+            <h2>不只是移动，<br>而是旅行中的高光时刻</h2>
+
+            <p>
+                普通的移动方式，只是把你从一个地方带到另一个地方。
+                <br>但坐在一辆特别的车里穿过陌生的城市，会成为旅行中更清晰的画面。
+            </p>
+
+            <p>
+                Porsche Ride 面向来到韩国的旅行者，
+                提供一种比普通观光更有氛围、更值得记住的高级体验。
+            </p>
+
+            <a href="{% url 'ride:detail_zh' %}" class="btn btn-dark">查看体验详情</a>
+        </div>
+    </section>
+
+
+    <!-- 最终 CTA -->
+    <section class="final-cta">
+        <h2>回到家后，你可能会开始想念这个夜晚。</h2>
+        <p>
+            让你的韩国旅行不只是经过，而是成为真正值得记住的回忆。
+        </p>
+
+        <a href="{% url 'ride:reservation_zh' %}" class="btn btn-primary">立即预约</a>
+    </section>
+
+</body>
+</html>

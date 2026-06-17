@@ -1,0 +1,208 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Porsche Ride Experience</title>
+
+    <link rel="stylesheet" href="{% static 'ride/css/detail.css' %}">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-left">
+            <a href="{% url 'ride:home_en' %}">HOME</a>
+            <a href="{% url 'ride:detail_en' %}">EXPERIENCE</a>
+            <a href="{% url 'ride:reservation_en' %}">RESERVATION</a>
+        </div>
+
+        <div class="logo">PORSCHE RIDE</div>
+
+        <div class="nav-right">
+            <a href="{% url 'ride:detail' %}">KOREAN</a>
+            <a href="{% url 'ride:detail_zh' %}" class="lang-zh">中文</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="detail-hero">
+            <div class="hero-inner">
+                <p class="eyebrow">Experience Porsche Ride</p>
+                <h1>
+                    Not just a car.<br>
+                    <span class="red-text">A wild horse</span><br>
+                    waiting for the road.
+                </h1>
+                <p class="hero-copy">
+                    The streets of an unfamiliar city, the lights passing by the window,
+                    and the atmosphere only a Porsche can create.
+                    This is not just a ride. This is a scene from your trip.
+                </p>
+                <div class="hero-actions">
+                    <a href="{% url 'ride:reservation_en' %}" class="btn btn-primary">Book Your Ride</a>
+                    <a href="{% url 'ride:home_en' %}" class="btn btn-outline">Back to Home</a>
+                </div>
+                <p class="scroll-note">Scroll down to see the experience, booking process, and ride guide.</p>
+            </div>
+        </section>
+
+        <section class="section section-light">
+            <div class="section-head">
+                <p class="section-label">What you get</p>
+                <h2>Three ways to change the mood of your trip</h2>
+                <p class="section-desc">
+                    Porsche Ride is designed to add one unforgettable scene to your travel story,
+                    not just move you from one place to another.
+                </p>
+            </div>
+
+            <div class="experience-grid">
+                <article class="experience-card">
+                    <div class="card-bg bg-city"></div>
+                    <div class="card-content">
+                        <div class="card-number">01</div>
+                        <h3>City Ride</h3>
+                        <p>Enjoy Jeonju’s city lights, streets, and night atmosphere from a completely different perspective.</p>
+                    </div>
+                </article>
+
+                <article class="experience-card">
+                    <div class="card-bg bg-photo"></div>
+                    <div class="card-content">
+                        <div class="card-number">02</div>
+                        <h3>Photo Drive</h3>
+                        <p>A stylish ride focused on moments that look good in photos, videos, and travel memories.</p>
+                    </div>
+                </article>
+
+                <article class="experience-card">
+                    <div class="card-bg bg-premium"></div>
+                    <div class="card-content">
+                        <div class="card-number">03</div>
+                        <h3>Premium Tour</h3>
+                        <p>A premium experience for special days, special people, and scenes you want to remember.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section section-dark">
+            <div class="process-wrap">
+                <div class="process-sticky">
+                    <p class="section-label">Simple is Best</p>
+                    <h2>Booking made simple</h2>
+                    <p class="section-desc">
+                        After your reservation and payment are completed, a confirmation message will be sent to the phone number you entered.
+                    </p>
+                </div>
+
+                <div class="process-list">
+                    <div class="process-item">
+                        <div class="process-num">1</div>
+                        <div>
+                            <h3>Check the experience</h3>
+                            <p>Review the ride options, process, and important notes before choosing your preferred date and time.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-item">
+                        <div class="process-num">2</div>
+                        <div>
+                            <h3>Submit your reservation</h3>
+                            <p>Enter your name, phone number, preferred date, time, and pickup location.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-item">
+                        <div class="process-num">3</div>
+                        <div>
+                            <h3>Complete payment</h3>
+                            <p>After your reservation number is issued, click the payment button and complete the Toss Payments checkout.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-item">
+                        <div class="process-num">4</div>
+                        <div>
+                            <h3>Receive confirmation</h3>
+                            <p>Once payment is completed, your reservation confirmation and ride guide will be sent by text message.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-light">
+            <div class="section-head">
+                <p class="section-label">Reservation guide</p>
+                <h2>Q&A</h2>
+                <p class="section-desc">
+                    Here are the key details you may want to know before booking Porsche Ride.
+                </p>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-box">
+                    <span>TIME</span>
+                    <h3>How long does it take?</h3>
+                    <p>The duration may vary depending on the selected route and traffic conditions. Details will be provided after booking.</p>
+                </div>
+
+                <div class="info-box">
+                    <span>PLACE</span>
+                    <h3>Where do I get picked up?</h3>
+                    <p>We check the pickup location you enter in the reservation form. If needed, we may contact you to adjust the location.</p>
+                </div>
+
+                <div class="info-box">
+                    <span>PAYMENT</span>
+                    <h3>How do I pay?</h3>
+                    <p>Payment is processed through Toss Payments. A confirmation message will be sent after payment is completed.</p>
+                </div>
+
+                <div class="info-box">
+                    <span>MESSAGE</span>
+                    <h3>Will I get a reminder?</h3>
+                    <p>You will receive a text message based on your reservation number and submitted booking information.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-dark">
+            <div class="notice-panel">
+                <div>
+                    <p class="section-label">Before ride</p>
+                    <h2>Before you ride</h2>
+                    <p class="section-desc">
+                        To make your experience safe and comfortable, please check the guide below before your ride.
+                    </p>
+                </div>
+
+                <ul class="notice-list">
+                    <li>Please arrive at the pickup location at least 10 minutes before your reserved time.</li>
+                    <li>For your safety, please keep your seatbelt fastened during the ride.</li>
+                    <li>The route may change depending on weather or traffic conditions.</li>
+                    <li>If you have any special requests or questions, feel free to contact us in advance.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="cta-band">
+            <div class="cta-inner">
+                <p class="section-label">Book your moment</p>
+                <h2>Turn Your Trip Into a Scene</h2>
+                <p>
+                    Submit your reservation details and complete the payment.<br>
+                    Your confirmation message will be sent to the phone number you entered.
+                </p>
+                <a href="{% url 'ride:reservation_en' %}" class="btn btn-primary">Book Your Ride</a>
+            </div>
+        </section>
+    </main>
+
+    <div class="footer-space"></div>
+
+</body>
+</html>

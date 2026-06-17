@@ -1,0 +1,206 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>포르쉐 동승 서비스 상세</title>
+
+    <link rel="stylesheet" href="{% static 'ride/css/detail.css' %}">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-left">
+            <a href="{% url 'ride:home' %}">HOME</a>
+            <a href="{% url 'ride:detail' %}">EXPERIENCE</a>
+            <a href="{% url 'ride:reservation' %}">RESERVATION</a>
+        </div>
+
+        <div class="logo">PORSCHE RIDE</div>
+
+        <div class="nav-right">
+            <a href="{% url 'ride:detail_en' %}">ENGLISH</a>
+            <a href="{% url 'ride:detail_zh' %}" class="lang-zh">中文</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="detail-hero">
+            <div class="hero-inner">
+                <p class="eyebrow">Experience Porsche Ride</p>
+                <h1>
+                    그냥 자동차?<br>
+                    <span class="red-text">우리는 '야생마'다.</span><br>
+                    동행하라.
+                </h1>
+                <p class="hero-copy">
+                    낯선 도시의 도로, 차창 밖으로 흐르는 풍경, 그리고 포르쉐가 주는 특별한 분위기.
+                    우리가 만들 장면과 순간을 질주하시겠습니까?
+                </p>
+                <div class="hero-actions">
+                    <a href="{% url 'ride:reservation' %}" class="btn btn-primary">예약 신청하기</a>
+                    <a href="{% url 'ride:home' %}" class="btn btn-outline">홈으로 돌아가기</a>
+                </div>
+                <p class="scroll-note">아래에서 진행 방식, 코스, 예약 안내를 확인할 수 있습니다.</p>
+            </div>
+        </section>
+
+        <section class="section section-light">
+            <div class="section-head">
+                <p class="section-label">What you get</p>
+                <h2>분위기를 바꾸는 세 가지 경험</h2>
+                <p class="section-desc">
+                    단순한 동승 서비스가 아니라, 여행자의 기억 속에 하나의 인상적인 장면을 더하도록 설계했습니다. 
+                </p>
+            </div>
+
+            <div class="experience-grid">
+                <article class="experience-card">
+                    <div class="card-bg bg-city"></div>
+                    <div class="card-content">
+                        <div class="card-number">01</div>
+                        <h3>City Ride</h3>
+                        <p>전주의 도심 야경과 거리 분위기를 새롭게 느낄 수 있는 기본 코스입니다.</p>
+                    </div>
+                </article>
+
+                <article class="experience-card">
+                    <div class="card-bg bg-photo"></div>
+                    <div class="card-content">
+                        <div class="card-number">02</div>
+                        <h3>Photo Drive</h3>
+                        <p>사진과 영상으로 남기기 좋은 이동 장면을 중심으로 구성한 감각적인 드라이브입니다.</p>
+                    </div>
+                </article>
+
+                <article class="experience-card">
+                    <div class="card-bg bg-premium"></div>
+                    <div class="card-content">
+                        <div class="card-number">03</div>
+                        <h3>Premium Tour</h3>
+                        <p>특별한 날, 특별한 사람과 함께 오래 기억될 프리미엄 경험을 제공합니다.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section section-dark">
+            <div class="process-wrap">
+                <div class="process-sticky">
+                    <p class="section-label">Simple is Best</p>
+                    <h2>예약은 단순하게</h2>
+                    <p class="section-desc">
+                        예약 신청 후 결제시 입력하신 전화번호로 안내 문자가 발송됩니다.
+                    </p>
+                </div>
+
+                <div class="process-list">
+                    <div class="process-item">
+                        <div class="process-num">1</div>
+                        <div>
+                            <h3>서비스 내용 확인</h3>
+                            <p>코스와 진행 방식, 주의사항을 확인한 뒤 원하는 일정으로 예약을 진행합니다.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-item">
+                        <div class="process-num">2</div>
+                        <div>
+                            <h3>예약 신청서 작성</h3>
+                            <p>이름, 전화번호, 희망 날짜, 희망 시간, 탑승 장소를 입력합니다.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-item">
+                        <div class="process-num">3</div>
+                        <div>
+                            <h3>Toss Payments 결제</h3>
+                            <p>예약번호가 발급된 후 결제 버튼을 눌러 결제를 완료합니다.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-item">
+                        <div class="process-num">4</div>
+                        <div>
+                            <h3>안내 문자 발송</h3>
+                            <p>결제 완료 후 예약 확인 및 탑승 안내 문자가 입력한 번호로 발송됩니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-light">
+            <div class="section-head">
+                <p class="section-label">Reservation guide</p>
+                <h2>Q&A</h2>
+                <p class="section-desc">
+                    저희 포르쉐 라이드는 고객님께 예약 전 궁금하실 정보를 미리 제공합니다.
+                </p>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-box">
+                    <span>TIME</span>
+                    <h3>소요 시간?</h3>
+                    <p>선택한 코스와 교통 상황에 따라 달라질 수 있으며, 예약 후 상세 안내가 제공됩니다.</p>
+                </div>
+
+                <div class="info-box">
+                    <span>PLACE</span>
+                    <h3>탑승 장소?</h3>
+                    <p>예약폼에 입력한 장소를 기준으로 확인하며, 필요 시 담당자가 조율합니다.</p>
+                </div>
+
+                <div class="info-box">
+                    <span>PAYMENT</span>
+                    <h3>결제 방식?</h3>
+                    <p>Toss Payments를 통해 결제를 진행하고, 결제 완료 후 안내가 발송됩니다.</p>
+                </div>
+
+                <div class="info-box">
+                    <span>MESSAGE</span>
+                    <h3>리마인드?</h3>
+                    <p>예약번호와 신청 정보를 기준으로 탑승 관련 안내 문자를 받을 수 있습니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-dark">
+            <div class="notice-panel">
+                <div>
+                    <p class="section-label">Before ride</p>
+                    <h2>사전 안내</h2>
+                    <p class="section-desc">
+                        고객님을 안전하고 편안하게 모시기위해 사전 안내를 드리고 있습니다. 아래 내용 확인 부탁드립니다.
+                    </p>
+                </div>
+
+                <ul class="notice-list">
+                    <li>예약 시간 10분 전까지 탑승 장소에 도착해 주세요.</li>
+                    <li>운행 중에는 안전을 위해 반드시 안전벨트를 착용해 주세요.</li>
+                    <li>기상 상황과 교통 상황에 따라 코스가 일부 변경될 수 있습니다.</li>
+                    <li>추가적으로 요청하실 것이 있으시거나 문의가 있으신 경우 편안히 연락주십시오.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="cta-band">
+            <div class="cta-inner">
+                <p class="section-label">Book your moment</p>
+                <h2>Turn Your Trip Into a Scene</h2>
+                <p>
+                    예약 정보를 입력하신뒤 결제하시면, 안내 문자가 발송됩니다.<br>
+                    지금 원하는 일정으로 포르쉐 동승을 신청해보세요.
+                </p>
+                <a href="{% url 'ride:reservation' %}" class="btn btn-primary">예약 신청하기</a>
+            </div>
+        </section>
+    </main>
+
+    <div class="footer-space"></div>
+
+</body>
+</html>

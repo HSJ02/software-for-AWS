@@ -1,0 +1,459 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, "Noto Sans KR", sans-serif;
+    color: #111;
+    background-color: #fff;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* 상단 네비게이션 */
+.navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 82px;
+    padding: 0 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 20;
+    color: white;
+    font-weight: 700;
+}
+
+.nav-left,
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    font-size: 15px;
+}
+
+.nav-left a,
+.nav-right a {
+    display: flex;
+    align-items: center;
+    height: 24px;
+    line-height: 1;
+}
+
+.lang-zh {
+    position: relative;
+    top: -1px;
+}
+
+.logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 24px;
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+
+/* Hero */
+.hero {
+    position: relative;
+    height: 100vh;
+    min-height: 680px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+}
+
+.hero-video,
+.hero-fallback {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.hero-fallback {
+    background:
+        linear-gradient(120deg, rgba(0,0,0,0.2), rgba(0,0,0,0.7)),
+        url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=80");
+    background-size: cover;
+    background-position: center;
+    z-index: -2;
+}
+
+.hero-video {
+    z-index: 0;
+    object-position: center 40%;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.35),
+        rgba(0,0,0,0.2),
+        rgba(0,0,0,0.75)
+    );
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    padding: 0 0 90px 64px;
+    max-width: 760px;
+}
+
+.hero-subtitle {
+    font-size: 15px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    font-weight: 700;
+    opacity: 0.9;
+}
+
+.hero h1 {
+    font-size: 62px;
+    line-height: 1.15;
+    margin-bottom: 24px;
+    font-weight: 800;
+}
+
+.red-text {
+    color: #D93636;
+    text-shadow: 0 3px 18px rgba(0, 0, 0, 0.5);
+}
+
+.hero-description {
+    font-size: 21px;
+    line-height: 1.7;
+    margin-bottom: 34px;
+    color: rgba(255,255,255,0.9);
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+}
+
+
+/* 버튼 */
+.btn {
+    display: inline-block;
+    padding: 16px 28px;
+    font-weight: 700;
+    font-size: 15px;
+    transition: 0.25s ease;
+}
+
+.btn-primary {
+    background-color: white;
+    color: #111;
+}
+
+.btn-primary:hover {
+    background-color: #d5001c;
+    color: white;
+}
+
+.btn-outline {
+    border: 1px solid white;
+    color: white;
+}
+
+.btn-outline:hover {
+    background-color: white;
+    color: #111;
+}
+
+.btn-dark {
+    background-color: #111;
+    color: white;
+}
+
+.btn-dark:hover {
+    background-color: #d5001c;
+}
+
+
+.intro-section {
+    padding: 110px 10%;
+    background-color: #fff;
+    text-align: center;
+}
+
+.intro-section h2 {
+    font-size: 44px;
+    margin-bottom: 28px;
+    color: #07111f;
+}
+
+.intro-text {
+    max-width: 860px;
+    margin: 0 auto 70px;
+    font-size: 19px;
+    line-height: 1.9;
+    color: #4f5b66;
+}
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 34px;
+    text-align: left;
+}
+
+.intro-image-box h3 {
+    margin-top: 22px;
+    font-size: 24px;
+    color: #07111f;
+}
+
+.intro-image-box p {
+    margin-top: 12px;
+    font-size: 17px;
+    color: #5f6b76;
+    line-height: 1.7;
+}
+
+.image-placeholder {
+    height: 390px;
+    background-size: cover;
+    background-position: center;
+}
+
+.image-1 {
+    background-image: url("https://png.pngtree.com/thumb_back/fh260/background/20220419/pngtree-night-drive-glow-urban-journey-photo-image_5523764.jpg");
+}
+
+.image-2 {
+    background-image: url("https://img1.daumcdn.net/thumb/R1280x0.fjpg/?fname=http://t1.daumcdn.net/brunch/service/user/gCxJ/image/xRbqfUnMnHetyq_lfUV3eFJ1BhI.jpg");
+}
+
+
+.program-section {
+    padding: 110px 10%;
+    background-color: #f6f6f6;
+    text-align: center;
+}
+
+.program-section h2 {
+    font-size: 46px;
+    color: #07111f;
+    margin-bottom: 14px;
+}
+
+.section-subtitle {
+    font-size: 19px;
+    color: #5f6b76;
+    margin-bottom: 70px;
+}
+
+.program-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.program-card {
+    background-color: white;
+    text-align: left;
+    transition: 0.35s ease;
+    overflow: hidden;
+    opacity: 0.65;
+    filter: grayscale(25%);
+}
+
+.program-grid:hover .program-card {
+    opacity: 0.38;
+    filter: grayscale(50%) blur(1px);
+    transform: scale(0.98);
+}
+
+.program-grid .program-card:hover {
+    opacity: 1;
+    filter: grayscale(0%) blur(0);
+    transform: scale(1.04);
+    box-shadow: 0 28px 70px rgba(0,0,0,0.16);
+    z-index: 3;
+}
+
+.program-image {
+    height: 360px;
+    background-size: cover;
+    background-position: center;
+    transition: 0.35s ease;
+}
+
+.program-card:hover .program-image {
+    transform: scale(1.05);
+}
+
+.program-1 {
+    background-image: url("https://image-cdn.hypb.st/https%3A%2F%2Fkr.hypebeast.com%2Ffiles%2F2025%2F10%2F23%2Fporsche-ag-macan-gts-info-01.jpg?q=90&w=1400&cbr=1&fit=maxs");
+}
+
+.program-2 {
+    background-image: url("../images/home-photo2.png");
+}
+
+.program-3 {
+    background-image: url("https://img1.daumcdn.net/thumb/R1280x0.fwebp/?fname=http://t1.daumcdn.net/brunch/service/user/3nyp/image/VVctUBUS-1aMBY-Zn7VkoS-tjWk");
+}
+
+.program-content {
+    padding: 28px;
+}
+
+.program-content h3 {
+    font-size: 24px;
+    margin-bottom: 14px;
+    color: #07111f;
+}
+
+.program-content p {
+    font-size: 16px;
+    line-height: 1.75;
+    color: #5f6b76;
+}
+
+
+/* 스토리 섹션 */
+.story-section {
+    padding: 120px 10%;
+    background-color: #111;
+    color: white;
+}
+
+.story-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.story-inner h2 {
+    font-size: 44px;
+    line-height: 1.35;
+    margin-bottom: 34px;
+}
+
+.story-inner p {
+    font-size: 19px;
+    line-height: 1.9;
+    color: rgba(255,255,255,0.78);
+    margin-bottom: 24px;
+}
+
+.story-inner .btn {
+    margin-top: 20px;
+    background-color: white;
+    color: #111;
+}
+
+.story-inner .btn:hover {
+    background-color: #d5001c;
+    color: white;
+}
+
+
+/* 마지막 CTA */
+.final-cta {
+    padding: 110px 10%;
+    text-align: center;
+    background-color: #fff;
+}
+
+.final-cta h2 {
+    font-size: 42px;
+    margin-bottom: 20px;
+    color: #07111f;
+}
+
+.final-cta p {
+    font-size: 18px;
+    color: #5f6b76;
+    margin-bottom: 36px;
+}
+
+
+/* 모바일 대응 */
+@media (max-width: 900px) {
+    .navbar {
+        padding: 0 24px;
+        height: 70px;
+    }
+
+    .nav-left,
+    .nav-right {
+        display: none;
+    }
+
+
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .hero {
+        min-height: 760px;
+    }
+
+    .hero-content {
+        padding: 0 24px 70px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero-description {
+        font-size: 17px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn {
+        text-align: center;
+    }
+
+    .intro-section,
+    .program-section,
+    .story-section,
+    .final-cta {
+        padding: 80px 24px;
+    }
+
+    .intro-section h2,
+    .program-section h2,
+    .story-inner h2,
+    .final-cta h2 {
+        font-size: 32px;
+    }
+
+    .intro-grid,
+    .program-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .image-placeholder,
+    .program-image {
+        height: 280px;
+    }
+}

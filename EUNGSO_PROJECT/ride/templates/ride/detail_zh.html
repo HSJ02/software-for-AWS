@@ -1,0 +1,208 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>保时捷同行体验详情</title>
+
+    <link rel="stylesheet" href="{% static 'ride/css/detail.css' %}">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-left">
+            <a href="{% url 'ride:home_zh' %}">首页</a>
+            <a href="{% url 'ride:detail_zh' %}">体验介绍</a>
+            <a href="{% url 'ride:reservation_zh' %}">立即预约</a>
+        </div>
+
+        <div class="logo">PORSCHE RIDE</div>
+
+        <div class="nav-right">
+            <a href="{% url 'ride:detail' %}">KOREAN</a>
+            <a href="{% url 'ride:detail_en' %}">ENGLISH</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="detail-hero">
+            <div class="hero-inner">
+                <p class="eyebrow">Experience Porsche Ride</p>
+                <h1>
+                    不只是车。<br>
+                    <span class="red-text">它像一匹野马，</span><br>
+                    等你一起出发。
+                </h1>
+                <p class="hero-copy">
+                    陌生城市的道路、车窗外流动的夜景，
+                    以及只有保时捷才能带来的独特氛围。
+                    这不是普通的移动，而是旅行中值得记住的一幕。
+                </p>
+                <div class="hero-actions">
+                    <a href="{% url 'ride:reservation_zh' %}" class="btn btn-primary">立即预约</a>
+                    <a href="{% url 'ride:home_zh' %}" class="btn btn-outline">返回首页</a>
+                </div>
+                <p class="scroll-note">向下滑动，查看体验内容、预约流程和乘车。</p>
+            </div>
+        </section>
+
+        <section class="section section-light">
+            <div class="section-head">
+                <p class="section-label">What you get</p>
+                <h2>三种方式，让旅行氛围完全不同</h2>
+                <p class="section-desc">
+                    Porsche Ride 不只是一次同行服务，
+                    而是为你的韩国旅行增加一个更有记忆点的画面。
+                </p>
+            </div>
+
+            <div class="experience-grid">
+                <article class="experience-card">
+                    <div class="card-bg bg-city"></div>
+                    <div class="card-content">
+                        <div class="card-number">01</div>
+                        <h3>City Ride</h3>
+                        <p>从不同视角感受全州的城市夜景、街道氛围和当地路线。</p>
+                    </div>
+                </article>
+
+                <article class="experience-card">
+                    <div class="card-bg bg-photo"></div>
+                    <div class="card-content">
+                        <div class="card-number">02</div>
+                        <h3>Photo Drive</h3>
+                        <p>围绕适合拍照、录像和记录旅行回忆的瞬间而设计的体验。</p>
+                    </div>
+                </article>
+
+                <article class="experience-card">
+                    <div class="card-bg bg-premium"></div>
+                    <div class="card-content">
+                        <div class="card-number">03</div>
+                        <h3>Premium Tour</h3>
+                        <p>为特别的日子、特别的人，以及想要长久记住的场景准备的高级体验。</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section section-dark">
+            <div class="process-wrap">
+                <div class="process-sticky">
+                    <p class="section-label">Simple is Best</p>
+                    <h2>预约流程很简单</h2>
+                    <p class="section-desc">
+                        完成预约和付款后，确认信息会发送到你填写的手机号码。
+                    </p>
+                </div>
+
+                <div class="process-list">
+                    <div class="process-item">
+                        <div class="process-num">1</div>
+                        <div>
+                            <h3>确认体验内容</h3>
+                            <p>查看路线、进行方式和注意事项后，选择适合自己的日期和时间。</p>
+                        </div>
+                    </div>
+
+                    <div class="process-item">
+                        <div class="process-num">2</div>
+                        <div>
+                            <h3>填写预约信息</h3>
+                            <p>填写姓名、手机号码、希望日期、希望时间和上车地点。</p>
+                        </div>
+                    </div>
+
+                    <div class="process-item">
+                        <div class="process-num">3</div>
+                        <div>
+                            <h3>完成付款</h3>
+                            <p>预约编号生成后，点击付款按钮，通过 Toss Payments 完成支付。</p>
+                        </div>
+                    </div>
+
+                    <div class="process-item">
+                        <div class="process-num">4</div>
+                        <div>
+                            <h3>接收确认短信</h3>
+                            <p>付款完成后，预约确认和乘车 会通过短信发送到你填写的号码。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-light">
+            <div class="section-head">
+                <p class="section-label">Reservation guide</p>
+                <h2>常见问题</h2>
+                <p class="section-desc">
+                    预约 Porsche Ride 前，你可能想了解的重点信息。
+                </p>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-box">
+                    <span>TIME</span>
+                    <h3>需要多长时间？</h3>
+                    <p>所需时间可能会根据选择的<br>路线和当天交通情况有所不同，预约后会提供详细。</p>
+                </div>
+
+                <div class="info-box">
+                    <span>PLACE</span>
+                    <h3>在哪里上车？</h3>
+                    <p>我们会以预约表中填写的上车地点为准进行确认，必要时会联系你进行调整。</p>
+                </div>
+
+                <div class="info-box">
+                    <span>PAYMENT</span>
+                    <h3>如何付款？</h3>
+                    <p>付款通过 Toss Payments 进行，付款完成后会发送预约确认信息。</p>
+                </div>
+
+                <div class="info-box">
+                    <span>MESSAGE</span>
+                    <h3>会收到提醒吗？</h3>
+                    <p>系统会根据预约编号和填写的信息，发送乘车相关 短信。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-dark">
+            <div class="notice-panel">
+                <div>
+                    <p class="section-label">Before ride</p>
+                    <h2>乘车前</h2>
+                    <p class="section-desc">
+                        为了让你的体验更加安全、舒适，请在乘车前确认以下内容。
+                    </p>
+                </div>
+
+                <ul class="notice-list">
+                    <li>请在预约时间前 10 分钟到达上车地点。</li>
+                    <li>行驶过程中，为了安全请全程系好安全带。</li>
+                    <li>根据天气和交通情况，路线可能会有所调整。</li>
+                    <li>如有特别需求或疑问，可以提前联系我们。</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="cta-band">
+            <div class="cta-inner">
+                <p class="section-label">Book your moment</p>
+                <h2>把你的韩国旅行，变成难忘的一幕</h2>
+                <p>
+                    填写预约信息并完成付款后，确认短信会发送到你填写的手机号码。<br>
+                    现在选择你想要的时间，预约 Porsche Ride。
+                </p>
+                <a href="{% url 'ride:reservation_zh' %}" class="btn btn-primary">立即预约</a>
+            </div>
+        </section>
+    </main>
+
+    <div class="footer-space"></div>
+
+</body>
+</html>

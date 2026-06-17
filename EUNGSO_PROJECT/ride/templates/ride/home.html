@@ -1,0 +1,169 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>포르쉐 동승 예약 서비스</title>
+
+    <link rel="stylesheet" href="{% static 'ride/css/home.css' %}">
+</head>
+<body>
+
+    <!-- 상단 네비게이션 -->
+    <header class="navbar">
+        <div class="nav-left">
+            <a href="{% url 'ride:home' %}">HOME</a>
+            <a href="{% url 'ride:detail' %}">EXPERIENCE</a>
+            <a href="{% url 'ride:reservation' %}">RESERVATION</a>
+        </div>
+
+        <div class="logo">
+            PORSCHE RIDE
+        </div>
+
+        <div class="nav-right">
+            <a href="{% url 'ride:home_en' %}">ENGLISH</a>
+            <a href="{% url 'ride:home_zh' %}" class="lang-zh">中文</a>
+        </div>
+    </header>
+
+
+    <!-- 첫 화면 Hero 영역 -->
+    <section class="hero">
+
+        <!-- 영상 배경: 나중에 hero.mp4 넣으면 자동 재생됨 -->
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="{% static 'ride/media/hero.mp4' %}" type="video/mp4">
+        </video>
+
+        <!-- 영상이 없을 때를 대비한 배경 이미지 느낌 -->
+        <div class="hero-fallback"></div>
+
+        <!-- 어두운 오버레이 -->
+        <div class="hero-overlay"></div>
+
+        <!-- 앞쪽 글씨 -->
+        <div class="hero-content">
+            <p class="hero-subtitle">PREMIUM DRIVING EXPERIENCE IN KOREA</p>
+
+            <h1>
+                전주의 밤,<br>
+                <span class="red-text">단 한 번의</span><br>
+                특별한 드라이브
+            </h1>
+
+            <p class="hero-description">
+                한 순간도 놓치지 말고, 포르쉐와 함께 기억에 남을 순간을 질주하세요.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{% url 'ride:detail' %}" class="btn btn-primary">자세히 보기</a>
+                <a href="{% url 'ride:reservation' %}" class="btn btn-outline">예약하기</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 소개 섹션 -->
+    <section class="intro-section">
+        <h2>단 하루를 떠나도, 선명하게</h2>
+
+        <p class="intro-text">
+            여행에서 오래 남는 것은 단순한 장소가 아니라, 그 순간의 감각입니다.
+            낯선 도시의 도로, 차창 밖 풍경, 그리고 평소 쉽게 경험하기 어려운 프리미엄 스포츠카의 분위기.
+            이 모든 것이 하나의 특별한 기억이 됩니다.
+        </p>
+
+        <div class="intro-grid">
+            <div class="intro-image-box">
+                <div class="image-placeholder image-1"></div>
+                <h3>도시 속 프리미엄 드라이브</h3>
+                <p>전주 객사, 한옥 마을, 심야 투어 등 여행지의 분위기를 새롭게 경험합니다.</p>
+            </div>
+
+            <div class="intro-image-box">
+                <div class="image-placeholder image-2"></div>
+                <h3>추억의 하이라이트</h3>
+                <p>사진과 영상으로 남기기 좋은 특별한 순간을 만들어보세요.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 프로그램 섹션 -->
+    <section class="program-section">
+        <h2>Experience it</h2>
+        <p class="section-subtitle">
+            원하는 여행 스타일에 맞춰 다양한 코스를 선택해보세요.
+        </p>
+
+        <div class="program-grid">
+
+            <div class="program-card">
+                <div class="program-image program-1"></div>
+                <div class="program-content">
+                    <h3>City Ride</h3>
+                    <p>
+                        도심 속에서 포르쉐를 타며 동네의 분위기를 느끼는 코스입니다.
+                    </p>
+                </div>
+            </div>
+
+            <div class="program-card">
+                <div class="program-image program-2"></div>
+                <div class="program-content">
+                    <h3>Photo Drive</h3>
+                    <p>
+                        여행 중 특별한 사진과 영상을 남기고 싶은 사람에게 어울리는 코스입니다.
+                    </p>
+                </div>
+            </div>
+
+            <div class="program-card">
+                <div class="program-image program-3"></div>
+                <div class="program-content">
+                    <h3>Premium Tour</h3>
+                    <p>
+                        특별한 날, 특별한 사람과 함께 오래 기억될 프리미엄 경험을 제공합니다.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- 스토리텔링 섹션 -->
+    <section class="story-section">
+        <div class="story-inner">
+            <h2>평범한 장면이 아니라,<br>여행의 하이라이트가 되는 순간</h2>
+
+            <p>
+                택시를 타고 이동하는 것은 기억에 오래 남지 않습니다.
+                <br>하지만 특별한 차량에 동승해 낯선 도시를 지나가는 경험은 하나의 장면으로 남습니다.
+            </p>
+
+            <p>
+                포르쉐 동승 예약 서비스는 한국을 방문한 여행자에게
+                감각적인 여행 경험을 제공 해드립니다.
+            </p>
+
+            <a href="{% url 'ride:detail' %}" class="btn btn-dark">더 알아보기</a>
+        </div>
+    </section>
+
+
+    <!-- 마지막 CTA -->
+    <section class="final-cta">
+        <h2>집에 돌아가시면 이 여행, 5분만에 그리워질겁니다.</h2>
+        <p>
+            당신의 여행의 순간을 잊지 못할 장면들로 만들며 함께 질주합시다.
+        </p>
+
+        <a href="{% url 'ride:reservation' %}" class="btn btn-primary">바로 예약하기</a>
+    </section>
+
+</body>
+</html>
